@@ -466,6 +466,23 @@ The migrations are applied in numeric order.
 
 ---
 
+### Embedded-System Integration
+
+MeasureHub provides a REST API that can support future integration
+with embedded applications.
+
+An embedded application developed using Qt 6 and C++17 on embedded
+Linux could communicate with the MeasureHub API over HTTP, retrieve
+equipment specifications and measurement data in JSON format, and
+display the information through a native embedded user interface.
+
+This approach allows the same central equipment database to serve
+both browser-based users and future embedded applications.
+
+**Current scope:** The Qt 6/C++17 embedded client has not been
+implemented. The current project provides the REST API and
+browser-based application.
+
 ## 12. REST API
 
 The API is implemented using Axum and returns JSON responses for application data.
