@@ -1,0 +1,6 @@
+/target
+.env
+/uploads/
+/exports/
+uploads/
+submission_uploads/
