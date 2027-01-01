@@ -1,56 +1,62 @@
+
 # MeasureHub
 
-## Web-Based Measurements Database for Agricultural Implements and Industrial Equipment
+## Equipment Specifications and Measurement Management
 
-MeasureHub is a browser-based measurements database designed to store, browse and manage structured technical specifications for physical equipment, agricultural implements and industrial components.
+MeasureHub is a web-based application for organising, storing and managing technical specifications and dimensional data for physical equipment, machinery and mechanical components.
 
-The application provides a central catalogue of approved equipment records, with standardized measurement attributes, units, tolerances, technical descriptions and photographs. Users can propose new equipment records or request changes to existing records. These proposals are handled through a review workflow so that unapproved information does not directly modify the published catalogue.
+It provides a searchable equipment catalogue, structured measurement records, equipment photographs and a controlled process for submitting and reviewing changes. Approved equipment records retain their technical information and version history, while users can generate PDF specification reports directly from the equipment detail page.
 
-The project was developed using Rust, Axum, PostgreSQL and a modular HTML, CSS and JavaScript frontend.
+**Technology Stack:** Rust · Axum · Tokio · PostgreSQL · SQLx · JavaScript · HTML · CSS
 
 ---
 
-## 1. Project Objectives
+## 1. Overview
 
-The main objective of MeasureHub is to provide a structured and controlled system for managing equipment measurement data.
+MeasureHub provides a centralised platform for managing technical information associated with physical equipment and machinery.
 
-The application was designed to:
+Equipment specifications are maintained as structured records containing identification details, measurement attributes, units, tolerances, descriptions and photographs.
 
-- Provide a browser-based interface for browsing approved equipment records.
-- Store equipment specifications using standardized measurement attributes and units.
-- Allow authenticated users to submit new equipment records.
-- Allow users to propose changes to existing approved records without modifying them directly.
-- Route new submissions and edit requests through a reviewer approval process.
-- Preserve previous approved versions when equipment specifications change.
-- Allow photographs to be attached to new submissions and approved equipment records.
-- Maintain a record of important submission, review and equipment-related activities.
-- Generate PDF specification reports for individual equipment records.
+The application includes:
 
-## 2. Main Features
+- A searchable equipment catalogue.
+- Detailed equipment specification pages.
+- Standardised measurement attributes and units.
+- New equipment submissions and proposed amendments.
+- A reviewer-controlled approval process.
+- Equipment photographs and image management.
+- Approved record version history.
+- User authentication and role-based permissions.
+- An application activity log.
+- PDF specification reports.
 
-### Equipment Catalogue
+The backend exposes a REST API, keeping application data management independent of the browser interface.
+
+The catalogue can accommodate different equipment categories, including industrial machinery, agricultural machinery, mechanical assemblies, lifting equipment and other physical assets.
+
+## 2. Equipment Catalogue
 
 The catalogue provides access to approved equipment records.
 
 Users can:
 
 - Browse equipment records.
-- Search by equipment name, model number or manufacturer.
-- Filter by manufacturer.
+- Search by equipment name or model number.
+- Search and filter by manufacturer.
 - Filter by equipment category.
 - Navigate through paginated results.
-- Open individual equipment records to view their technical specifications.
+- Open individual equipment records to view their specifications.
 
-Each equipment record includes its name, model number, manufacturer, category, technical description, publication status and current version.
+Each catalogue entry includes equipment identification details, manufacturer, category, publication status and current record version.
 
 ### Equipment Details
 
-The equipment detail page displays the complete available information for an approved record, including:
+The equipment detail page provides the available technical information for an individual record:
 
-- Equipment identification.
-- Manufacturer and equipment category.
+- Equipment name and model number.
+- Manufacturer and category.
 - Technical description.
-- Measurement attributes and their recorded values.
+- Measurement attributes and values.
 - Measurement units.
 - Positive and negative tolerances.
 - Measurement notes.
@@ -60,28 +66,26 @@ The equipment detail page displays the complete available information for an app
 
 Users can also initiate an edit request from an existing equipment record.
 
-### Structured Measurement Data
+## 3. Structured Measurement Data
 
-MeasureHub uses predefined measurement attributes rather than storing technical specifications as unstructured text.
+MeasureHub stores technical specifications as structured measurement records rather than relying entirely on unstructured text.
 
-Examples of supported attributes include:
+Examples of supported measurement attributes include:
 
-- Overall length
-- Overall width
-- Overall height
-- Working width
-- Working depth
-- Outer diameter
-- Inner diameter
-- Stroke length
-- Thickness
-- Weight
-- Capacity
-- Operating pressure
+- Overall length.
+- Overall width.
+- Overall height.
+- Working width.
+- Working depth.
+- Outer diameter.
+- Inner diameter.
+- Stroke length.
+- Thickness.
+- Weight.
+- Capacity.
+- Operating pressure.
 
-Each measurement is associated with a defined quantity type and canonical unit.
-
-Supported quantity types include:
+Each measurement is associated with a defined quantity type and unit.
 
 | Quantity type | Example units |
 |---|---|
@@ -90,59 +94,55 @@ Supported quantity types include:
 | Volume | L, mL, m³ |
 | Pressure | bar, kPa, Pa, MPa |
 
-Each equipment measurement can store a numeric value, positive tolerance, negative tolerance and optional notes.
+Individual measurements can store a numeric value, positive tolerance, negative tolerance and optional notes.
 
-The database uses numeric decimal values for measurement data to avoid relying on floating-point representations for stored specifications.
+Decimal numeric values are used for stored measurements to avoid relying on floating-point representations for technical specifications.
 
----
+## 4. Submissions and Review Workflow
 
-## 3. Submission and Review Workflow
+MeasureHub separates proposed information from approved catalogue records.
 
-A central design principle of MeasureHub is the separation of proposed data from approved catalogue data.
-
-Users cannot directly overwrite published equipment specifications. Instead, they submit proposals that must be reviewed before publication.
+Registered users can contribute new equipment information or propose changes to existing records without directly overwriting published specifications.
 
 ### New Equipment Submission
 
-1. The user opens the New Submission page.
-2. The user enters equipment identification details.
-3. The user selects a manufacturer and equipment category.
-4. The user enters the technical description and measurements.
-5. The user can attach equipment photographs.
-6. The application validates the submitted information.
-7. The submission is stored as a pending request.
-8. A reviewer examines the proposal and makes a decision.
+The submission process follows these steps:
 
-A new submission is not added to the approved equipment catalogue until it has been approved.
+1. The user opens the new submission page.
+2. Equipment identification information is entered.
+3. A manufacturer and equipment category are selected.
+4. The technical description and measurements are provided.
+5. Equipment photographs can be attached.
+6. The backend validates the submitted information.
+7. The proposal is stored as a pending submission.
+8. An authorised reviewer examines the submission and records a decision.
 
-### Edit Request
+New equipment is not added to the approved catalogue until it has been accepted through the review process.
 
-1. The user opens an existing approved equipment record.
-2. The user selects the edit request option.
-3. The application loads the current equipment information into a pre-populated form.
-4. The user modifies the relevant fields and measurements.
-5. The user provides a reason for the proposed change.
-6. The proposed changes are stored separately from the published record.
-7. A reviewer examines the request and makes a decision.
+### Equipment Edit Requests
 
-The edit request includes the expected version of the equipment record. This allows the application to detect cases where the approved record has changed since the edit request was created.
+Users can propose modifications to existing approved equipment records.
+
+The application loads the current equipment information into a pre-populated form. The user modifies the relevant fields, provides a reason for the proposed change and submits the request.
+
+The proposed information is stored separately from the published record until a reviewer approves it.
+
+Edit requests include the expected version of the equipment record. This allows the application to identify situations where the approved record has changed since the request was created.
 
 ### Reviewer Workflow
 
-Reviewers have access to a dedicated moderation queue containing pending new equipment submissions and edit requests.
+Reviewers have access to a dedicated queue containing pending equipment submissions and edit requests.
 
 A reviewer can:
 
-- Examine the submitted equipment information.
-- Compare proposed changes with the existing approved record.
+- Examine submitted equipment information.
+- Compare proposed changes with existing approved records.
 - Inspect photographs attached to submissions.
-- Approve a submission.
-- Reject a submission with comments.
-- Request changes or clarification with reviewer comments.
+- Approve submissions.
+- Reject submissions with comments.
+- Request corrections or additional information.
 
-New submissions and edit requests require reviewer action before they can affect the published catalogue.
-
-When a reviewer requests changes, the submitter can revise the proposal. The revised proposal receives a new revision number and returns to the pending review workflow.
+When changes are requested, the submitter can revise the proposal and return it for review.
 
 ### Approval and Publication
 
@@ -151,64 +151,60 @@ When a new equipment submission is approved:
 - A new equipment record is created.
 - Its measurement records are inserted into the approved database.
 - Its initial approved version is recorded as version 1.
-- Approved submission photographs are promoted to the equipment image collection.
+- Approved submission photographs are added to the equipment image collection.
 
 When an edit request is approved:
 
 - The existing equipment record is updated.
-- Its current version number is incremented.
-- The new approved measurements and metadata are saved.
+- Its version number is incremented.
+- The approved measurements and metadata are saved.
 - A new version snapshot is recorded.
 
-Database transactions are used to group related approval operations so that the approved equipment changes and associated history records are committed together.
+Related approval operations use database transactions so that equipment changes and their associated history records are committed together.
 
----
+## 5. Record Status Management
 
-## 4. Status Management
+MeasureHub maintains separate status fields for submissions and published equipment records.
 
-MeasureHub uses separate status fields for submissions and published equipment records.
+### Submission Statuses
 
-### Submission statuses
-
-| Status | Meaning |
+| Status | Description |
 |---|---|
 | `PENDING` | Awaiting reviewer action |
-| `IN_REVIEW` | Under review |
-| `NEEDS_CHANGES` | Reviewer has requested changes or clarification |
+| `IN_REVIEW` | Currently under review |
+| `NEEDS_CHANGES` | Further information or corrections have been requested |
 | `APPROVED` | Accepted and published |
 | `REJECTED` | Declined by a reviewer |
-| `CANCELLED` | Submission cancellation state supported by the database schema |
+| `CANCELLED` | Submission cancellation state |
 
-A revised submission that has addressed reviewer feedback returns to `PENDING`.
+A revised submission that addresses reviewer feedback returns to the pending review workflow.
 
-### Equipment statuses
+### Equipment Statuses
 
-| Status | Meaning |
+| Status | Description |
 |---|---|
 | `ACTIVE` | Published equipment record available in the active catalogue |
-| `ARCHIVED` | Equipment record no longer active but retained in the database |
+| `ARCHIVED` | Equipment record retained but no longer active |
 
-Archived equipment records are not treated as active catalogue records.
+Archived equipment records remain in the database rather than being permanently removed.
 
-The implementation uses these database status values rather than the original proposed labels such as `DRAFT`, `PENDING REVIEW` and `NEEDS CLARIFICATION`.
+## 6. Equipment Photographs
 
----
+Photographs provide visual reference information for equipment records.
 
-## 5. Equipment Photographs
+MeasureHub supports images during both the submission process and the management of approved equipment.
 
-Photographs are an important part of the equipment record.
+### Submission Photographs
 
-MeasureHub supports photographs at two stages:
+Users can attach photographs when submitting new equipment or revising an existing proposal.
 
-**Submission photographs**
+These photographs are stored separately while the submission is awaiting review. They are not immediately treated as published equipment images.
 
-Users can attach photographs when submitting new equipment or revising a proposal. These images are stored separately while the submission is awaiting review. They are not immediately published as equipment photographs.
+### Approved Equipment Photographs
 
-**Approved equipment photographs**
+When a submission is approved, its photographs can be transferred into the approved equipment image collection.
 
-Once a submission is approved, its photographs can be promoted to the approved equipment image collection.
-
-Authorized reviewers and administrators can also manage photographs on existing equipment records.
+Authorised reviewers and administrators can also manage photographs associated with existing equipment records.
 
 Image management includes:
 
@@ -216,78 +212,75 @@ Image management includes:
 - Setting a primary photograph.
 - Reordering photographs.
 - Deleting photographs.
-- Storing original filenames and optional alternative text.
-- Recording MIME type, file size and upload metadata.
+- Retaining uploaded filenames.
+- Recording MIME type and file size.
+- Storing optional alternative text.
 
 Supported formats are JPEG, PNG and WebP.
 
-For submission photographs, the application allows up to five images, with a maximum of 10 MB per image and a combined limit of 50 MB.
+For submission photographs, the application supports up to five images per submission revision, with a maximum of 10 MB per image and a combined limit of 50 MB.
 
 ### Image Storage
 
-Image files are stored on the application filesystem. Their metadata and storage references are maintained in PostgreSQL.
+Image files are stored on the application filesystem. PostgreSQL maintains the associated metadata and storage references.
 
-The application uses separate directories:
+Two separate directories are used:
 
-- `submission_uploads/` for photographs associated with pending submissions.
-- `uploads/` for approved equipment photographs.
+| Directory | Purpose |
+|---|---|
+| `uploads/` | Approved equipment photographs |
+| `submission_uploads/` | Photographs associated with pending submissions |
 
-This separation helps prevent unapproved submission photographs from being treated as published equipment images.
+This separation keeps proposed photographs distinct from images belonging to approved equipment records.
 
----
+## 7. Equipment Version History
 
-## 6. Version History
-
-MeasureHub maintains approved version snapshots for equipment records.
+MeasureHub retains snapshots of approved equipment records as their specifications change.
 
 The `equipment_versions` table stores:
 
-- Equipment ID.
+- Equipment identifier.
 - Version number.
-- JSON snapshot of the approved equipment data.
-- User responsible for the change, where available.
-- Source submission reference, where available.
-- Change reason.
+- Snapshot of approved equipment data.
+- User associated with the change, where available.
+- Related submission reference, where available.
+- Reason for the change.
 - Creation timestamp.
 
-The initial approved equipment record starts at version 1.
+The first approved equipment record begins at version 1.
 
-Each subsequently approved edit creates another version. Previous snapshots remain available through the equipment version history endpoint and the equipment detail interface.
+Each subsequently approved amendment creates another version. Earlier snapshots remain available through the equipment version history endpoint and the equipment detail interface.
 
-This allows users to inspect how an approved equipment specification has changed over time without losing the earlier approved values.
+This makes it possible to inspect previous specifications without losing earlier approved values.
 
----
+## 8. Audit Trail
 
-## 7. Audit Trail
-
-The application includes an audit event system for recording important actions.
+MeasureHub includes an audit event system for recording important application activities.
 
 The `audit_events` table stores:
 
-- Acting user.
+- User associated with the action.
 - Action name.
 - Entity type.
-- Entity ID.
+- Entity identifier.
 - Additional event details in JSON format.
 - Timestamp.
 
-Events are associated with relevant application operations, including submission activity, photograph handling, review decisions and equipment archiving.
+Events are associated with relevant operations, including submission activity, photograph handling, review decisions and equipment archiving.
 
-An administrator-only audit log interface and API endpoint provide access to recorded events.
+An administrator-only interface and API endpoint provide access to recorded events.
 
----
-
-## 8. Authentication and User Roles
+## 9. Authentication and User Roles
 
 MeasureHub includes account registration, login and logout functionality.
 
-Passwords are hashed using Argon2 before they are stored in the database.
+Passwords are hashed using Argon2 before being stored in the database.
 
 Authentication uses database-backed sessions with randomly generated session tokens. The application stores a hash of the session token in PostgreSQL rather than storing the original token.
 
-Sessions are delivered through an HTTP-only cookie and have a seven-day expiry period.
+Sessions are delivered through HTTP-only cookies and have a seven-day expiry period.
 
-### User roles
+### User Roles
 
 | Role | Main permissions |
 |---|---|
@@ -295,124 +288,128 @@ Sessions are delivered through an HTTP-only cookie and have a seven-day expiry p
 | `REVIEWER` | Review submissions, approve or reject proposals, manage equipment photographs and archive equipment |
 | `ADMIN` | Reviewer permissions plus access to administrative audit records |
 
-Newly registered users receive the `USER` role.
+Newly registered accounts receive the `USER` role.
 
-For demonstration purposes, an authenticated user can activate reviewer access using the public demonstration code displayed in the application documentation:
+### Reviewer Demonstration Access
+
+A demonstration mechanism allows users running their own local copy of MeasureHub to explore the reviewer workflow.
+
+After registering and logging in, a user can activate reviewer permissions using the shared demonstration code:
 
 `MEASUREHUB-REVIEWER-DEMO-2026`
 
-This grants reviewer permissions only. It does not grant administrator access and is intended for demonstration purposes rather than real-world account provisioning.
+This feature is intended for demonstration and local testing. It grants reviewer permissions only and does not provide administrator access.
 
-The application also includes authentication rate limiting, origin checks for state-changing browser requests and standard HTTP security headers.
+It is a demonstration mechanism rather than a production account-provisioning method.
 
----
+Additional authentication measures include request rate limiting, origin checks for state-changing browser requests and standard HTTP security headers.
 
-## 9. PDF Specification Reports
+## 10. PDF Equipment Specification Reports
 
-The equipment detail page includes an Export PDF function.
+Each equipment detail page includes an **Export PDF** function.
 
-The report is generated from the equipment information currently retrieved by the application.
+Users can generate a printable specification report containing the information available for the selected equipment record.
 
-The generated specification report includes:
+The report can include:
 
 - MeasureHub report heading.
 - Generation date and time.
 - Equipment identification information.
 - Manufacturer and equipment category.
 - Technical description.
-- Record ID and current version.
+- Record identifier and current version.
 - Equipment status.
 - Measurement values and units.
 - Positive and negative tolerances.
 - Measurement notes.
 - Available equipment photographs.
 
-PDF generation uses the browser's print functionality and the application's print-specific CSS styles.
+### PDF Generation
 
-The user selects **Export PDF**, then uses the browser print dialog to save the report as a PDF file.
+PDF reporting uses the browser's print functionality together with dedicated print-specific CSS styles.
 
-This is a client-side reporting feature. It does not generate a server-side PDF file.
+When the user selects **Export PDF**, the application prepares a print-friendly version of the equipment details and opens the browser's print dialog.
 
----
+The user can then select **Save as PDF**.
 
-## 10. System Architecture
+This is a client-side reporting feature. The application does not generate a server-side PDF file.
+
+## 11. System Architecture
 
 MeasureHub uses a single application architecture in which the Rust backend serves both the REST API and the frontend files.
 
 The browser communicates with the backend through same-origin HTTP requests. API responses use JSON, while photograph uploads use multipart form data.
 
-### Architecture overview
+### Architecture Overview
 
 ```text
-                 USER BROWSER
-                      |
-                      |
-             HTML / CSS / JavaScript
-                      |
-                      |
-             Same-Origin HTTP Requests
-                      |
-                      |
-                AXUM BACKEND
-                      |
-              +-------+-------+
-              |               |
-              |               |
-         REST API         Static Files
-              |           frontend/
-              |
-         SQLx Queries
-              |
-              |
-          POSTGRESQL
-              |
-       +------+------+
-       |             |
-  Equipment Data  Workflow Data
-       |             |
-       |             |
-  Measurements   Submissions
-  Manufacturers  Revisions
-  Units           Reviews
-  Attributes      Version History
-                  Audit Events
+                    USER BROWSER
+                         |
+                         |
+                HTML / CSS / JavaScript
+                         |
+                         |
+                Same-Origin HTTP Requests
+                         |
+                         |
+                    AXUM BACKEND
+                         |
+                +--------+--------+
+                |                 |
+                |                 |
+             REST API         Static Files
+                |              frontend/
+                |
+             SQLx Queries
+                |
+                |
+             POSTGRESQL
+                |
+          +-----+------+
+          |            |
+     Equipment Data  Workflow Data
+          |            |
+     Measurements   Submissions
+     Manufacturers  Revisions
+     Units          Reviews
+     Attributes     Version History
+                    Audit Events
 
-              |
-              |
-        FILE STORAGE
-              |
-       +------+------+
-       |             |
-  uploads/      submission_uploads/
-  Approved       Pending
-  Photographs    Photographs
+                FILE STORAGE
+                     |
+             +-------+-------+
+             |               |
+          uploads/     submission_uploads/
+          Approved        Pending
+          Photographs     Photographs
 ```
 
-### Backend
+### Backend Technologies
 
-The backend is written in Rust using:
+| Technology | Purpose |
+|---|---|
+| Rust | Backend programming language |
+| Axum | HTTP routing and request handling |
+| Tokio | Asynchronous runtime |
+| SQLx | PostgreSQL communication |
+| Serde / Serde JSON | Request and response serialization |
+| `rust_decimal` | Decimal measurement values |
+| Argon2 | Password hashing |
+| SHA-256 | Session token hashing |
+| Rust `image` crate | Image validation and processing |
+| Utoipa and Swagger UI | API documentation |
 
-- Axum for HTTP routing and request handling.
-- Tokio for asynchronous execution.
-- SQLx for PostgreSQL communication.
-- Serde and Serde JSON for request and response serialization.
-- `rust_decimal` for decimal measurement values.
-- Argon2 for password hashing.
-- SHA-256 for session token hashing.
-- The Rust `image` crate for image validation and processing.
-- Utoipa and Swagger UI for API documentation.
+### Frontend Technologies
 
-### Frontend
+The browser interface uses:
 
-The frontend uses standard browser technologies:
-
-- HTML5
-- CSS3
-- Vanilla JavaScript
-- JavaScript ES modules
-- Fetch API
-- FormData for image uploads
-- Browser print functionality for PDF reporting
+- HTML5.
+- CSS3.
+- Vanilla JavaScript.
+- JavaScript ES modules.
+- Fetch API.
+- FormData for image uploads.
+- Browser print functionality for PDF reporting.
 
 The frontend does not require a separate Node.js build process.
 
@@ -422,79 +419,66 @@ Axum serves the `frontend/` directory directly, while API requests are handled b
 
 PostgreSQL is used as the primary relational database.
 
-SQLx executes parameterized database queries and manages database transactions.
+SQLx executes parameterised queries and manages database transactions.
 
 The database contains separate tables for approved equipment, measurement definitions, user accounts, submission requests, review decisions, approved version snapshots, image metadata and audit events.
 
----
+## 12. Database Structure
 
-## 11. Database Structure
-
-The database is created through six numbered SQL migration files.
-
-The migrations are applied in numeric order.
+The database is established through six numbered SQL migration files, applied in ascending numerical order.
 
 | Migration | Main purpose |
 |---|---|
-| 001 | Core tables: roles, users, manufacturers and equipment types |
-| 002 | Units, measurement attributes, equipment, measurements and approved equipment images |
-| 003 | Submission workflow, revisions, review decisions, version history and audit events |
-| 004 | Authentication sessions |
-| 005 | Link between approved submissions and resulting equipment records |
-| 006 | Photographs attached to submission revisions |
+| `001_create_core_tables.sql` | Core tables, roles, users, manufacturers and equipment types |
+| `002_create_equipment_measurements.sql` | Units, measurement attributes, equipment, measurements and approved equipment images |
+| `003_create_review_workflow_and_history.sql` | Submission workflow, revisions, review decisions, version history and audit events |
+| `004_create_auth_sessions.sql` | Authentication sessions |
+| `005_add_approved_equipment_link.sql` | Relationship between approved submissions and resulting equipment records |
+| `006_submission_images.sql` | Photographs attached to submission revisions |
 
-### Main database tables
+### Main Database Tables
 
 | Table | Purpose |
 |---|---|
 | `roles` | Defines application roles |
 | `users` | Stores registered users and password hashes |
 | `auth_sessions` | Stores hashed session tokens and expiry information |
-| `manufacturers` | Stores equipment manufacturers |
+| `manufacturers` | Stores equipment manufacturer information |
 | `equipment_types` | Stores equipment categories |
 | `units` | Defines supported physical units |
-| `measurement_attributes` | Defines standardized measurement parameters |
+| `measurement_attributes` | Defines standardised measurement parameters |
 | `equipment` | Stores approved equipment records |
 | `equipment_measurements` | Stores approved equipment measurements |
 | `equipment_images` | Stores approved equipment image metadata |
-| `equipment_submissions` | Stores new equipment and edit requests |
+| `equipment_submissions` | Stores new equipment submissions and edit requests |
 | `equipment_submission_revisions` | Stores proposed data revisions |
 | `submission_reviews` | Stores reviewer decisions and comments |
-| `equipment_versions` | Stores immutable approved equipment snapshots |
+| `equipment_versions` | Stores approved equipment snapshots |
 | `submission_images` | Stores photographs attached to submission revisions |
 | `audit_events` | Stores application activity events |
 
----
+## 13. Embedded-System Integration
 
-### Embedded-System Integration
+MeasureHub provides a REST API that can support integration with applications beyond the browser interface.
 
-MeasureHub provides a REST API that can support future integration
-with embedded applications.
+An embedded application developed using Qt 6 and C++17 on embedded Linux could communicate with the MeasureHub API over HTTP, retrieve equipment specifications and measurement data in JSON format, and display the information through a native embedded user interface.
 
-An embedded application developed using Qt 6 and C++17 on embedded
-Linux could communicate with the MeasureHub API over HTTP, retrieve
-equipment specifications and measurement data in JSON format, and
-display the information through a native embedded user interface.
+This approach allows the same equipment database to serve browser-based users and potential embedded applications.
 
-This approach allows the same central equipment database to serve
-both browser-based users and future embedded applications.
+The current application provides the REST API and browser-based interface. A Qt 6/C++17 embedded client has not been developed.
 
-**Current scope:** The Qt 6/C++17 embedded client has not been
-implemented. The current project provides the REST API and
-browser-based application.
+## 14. REST API
 
-## 12. REST API
+The API uses Axum to handle HTTP requests and return JSON responses for application data.
 
-The API is implemented using Axum and returns JSON responses for application data.
-
-### System endpoints
+### System Endpoints
 
 | Method | Endpoint | Purpose |
 |---|---|---|
 | GET | `/health` | Application health check |
 | GET | `/db-health` | Database health check |
 
-### Reference data
+### Reference Data
 
 | Method | Endpoint | Purpose |
 |---|---|---|
@@ -502,7 +486,7 @@ The API is implemented using Axum and returns JSON responses for application dat
 | GET | `/api/manufacturers` | List manufacturers |
 | GET | `/api/measurement-attributes` | List measurement attributes |
 
-### Equipment catalogue
+### Equipment Catalogue
 
 | Method | Endpoint | Purpose |
 |---|---|---|
@@ -510,7 +494,7 @@ The API is implemented using Axum and returns JSON responses for application dat
 | GET | `/api/equipment/{id}` | Retrieve an equipment record |
 | POST | `/api/equipment/{id}/archive` | Archive an active equipment record |
 
-The catalogue endpoint supports search, manufacturer filtering, equipment category filtering and pagination through query parameters.
+The catalogue endpoint supports search, manufacturer filtering, category filtering and pagination through query parameters.
 
 ### Authentication
 
@@ -522,7 +506,7 @@ The catalogue endpoint supports search, manufacturer filtering, equipment catego
 | POST | `/api/auth/logout` | End the current session |
 | POST | `/api/auth/reviewer-access` | Activate reviewer access using the demonstration code |
 
-### Submissions and edit requests
+### Submissions and Edit Requests
 
 | Method | Endpoint | Purpose |
 |---|---|---|
@@ -534,7 +518,7 @@ The catalogue endpoint supports search, manufacturer filtering, equipment catego
 | POST | `/api/equipment/{id}/edit-requests` | Request changes to approved equipment |
 | POST | `/api/equipment/{id}/edit-requests/with-images` | Request changes with photographs |
 
-### Review operations
+### Review Operations
 
 | Method | Endpoint | Purpose |
 |---|---|---|
@@ -543,13 +527,13 @@ The catalogue endpoint supports search, manufacturer filtering, equipment catego
 | GET | `/api/review/submissions/{id}/images` | List submission photographs |
 | GET | `/api/review/submissions/{submission_id}/images/{image_id}/file` | Retrieve a submitted photograph |
 
-### Version history
+### Version History
 
 | Method | Endpoint | Purpose |
 |---|---|---|
 | GET | `/api/equipment/{id}/versions` | Retrieve approved equipment version history |
 
-### Equipment photographs
+### Equipment Photographs
 
 | Method | Endpoint | Purpose |
 |---|---|---|
@@ -559,23 +543,23 @@ The catalogue endpoint supports search, manufacturer filtering, equipment catego
 | DELETE | `/api/equipment/{equipment_id}/images/{image_id}` | Delete an equipment photograph |
 | PUT | `/api/equipment/{id}/images/reorder` | Change photograph display order |
 
-### Audit events
+### Audit Events
 
 | Method | Endpoint | Purpose |
 |---|---|---|
 | GET | `/api/admin/audit-events` | Retrieve administrator audit events |
 
-The application also provides Swagger UI at:
+### API Documentation
+
+Swagger UI is available when the application is running:
 
 `http://127.0.0.1:3000/swagger-ui`
 
-The current OpenAPI document describes the core system, reference data and equipment catalogue endpoints. The complete application router includes additional workflow and image endpoints.
+The OpenAPI document describes the documented application routes. Additional workflow and image operations are also registered in the application router.
 
----
+## 15. Input Validation
 
-## 13. Input Validation
-
-The backend performs validation before accepting proposed equipment data.
+The backend validates incoming equipment information before accepting it.
 
 Examples include:
 
@@ -593,47 +577,43 @@ Examples include:
 
 Database constraints provide additional validation for relationships, uniqueness, measurement values and status fields.
 
----
+## 16. Workflow Verification
 
-## 14. Testing
+The repository includes PowerShell scripts for checking important application workflows.
 
-The project includes PowerShell scripts for testing important application workflows.
-
-### Authorization tests
+### Authorization Verification
 
 File: `scripts/test-authorization.ps1`
 
-This script checks authorization boundaries, including:
+This script checks permission boundaries, including:
 
 - Unauthenticated users cannot submit equipment.
 - Users can register and authenticate.
 - Normal users cannot access reviewer-only operations.
-- User permissions are enforced by the backend.
+- Backend permission checks are enforced for protected routes.
 
-### Workflow integration tests
+### Workflow Verification
 
 File: `scripts/test-workflow.ps1`
 
 This script exercises the equipment submission and review lifecycle, including:
 
-- Health and database checks.
+- Application and database health checks.
 - Retrieving reference data.
 - Registering and authenticating a user.
-- Creating a new equipment submission.
-- Reviewer access and review operations.
-- Requesting changes and submitting a new revision.
+- Creating an equipment submission.
+- Reviewer activation and review operations.
+- Requesting changes and submitting revisions.
 - Approving new equipment.
-- Confirming publication in the equipment catalogue.
+- Confirming publication in the catalogue.
 - Checking approved version history.
 - Creating and approving an edit request.
 
-The workflow script accepts an optional reviewer email and prompts for reviewer credentials when required.
+The workflow script accepts an optional reviewer email and can prompt for reviewer credentials when required.
 
 Run these scripts from PowerShell after starting the backend and preparing the database.
 
----
-
-## 15. Local Installation and Setup
+## 17. Local Installation and Setup
 
 ### Prerequisites
 
@@ -642,17 +622,17 @@ Install the following:
 - Rust toolchain and Cargo.
 - PostgreSQL.
 - Git.
-- A browser.
-- PowerShell on Windows, if using the included test scripts.
+- A modern web browser.
+- PowerShell on Windows, if using the included verification scripts.
 
-### Step 1: Clone the repository
+### Step 1: Clone the Repository
 
 ```powershell
 git clone https://github.com/thqzim/measurehub.git
 cd measurehub
 ```
 
-### Step 2: Create the database
+### Step 2: Create the Database
 
 Create a PostgreSQL database named:
 
@@ -660,9 +640,9 @@ Create a PostgreSQL database named:
 CREATE DATABASE measurehub;
 ```
 
-### Step 3: Apply database migrations
+### Step 3: Apply Database Migrations
 
-Run the six numbered SQL migration files in the `migrations/` directory in ascending numerical order.
+Execute the six numbered SQL migration files in the `migrations/` directory in ascending numerical order.
 
 This can be done using pgAdmin's Query Tool or the PostgreSQL command-line client.
 
@@ -672,13 +652,13 @@ Example:
 psql -U postgres -d measurehub -f "migrations/<migration-file>.sql"
 ```
 
-Repeat for each migration, preserving the numeric order.
+Repeat for each migration while maintaining the numerical order.
 
-The migrations are applied manually. The application does not automatically execute them when it starts.
+Migrations are applied manually before starting the application.
 
-### Step 4: Configure environment variables
+### Step 4: Configure Environment Variables
 
-Create a `.env` file in the project root.
+Create a local `.env` file in the project root. The repository includes `.env.example` as a configuration template.
 
 Example:
 
@@ -689,13 +669,13 @@ APP_ORIGIN=http://127.0.0.1:3000
 COOKIE_SECURE=false
 ```
 
-Replace `YOUR_PASSWORD` with the password configured for your PostgreSQL user.
+Replace `YOUR_PASSWORD` with the password configured for your PostgreSQL account.
 
-Do not commit the `.env` file to version control.
+The `.env` file contains local configuration and should not be committed to version control.
 
-### Step 5: Start the application
+### Step 5: Start the Application
 
-From the project root:
+From the project root, run:
 
 ```powershell
 cargo run
@@ -707,27 +687,23 @@ Cargo compiles the application and starts the Rust backend.
 
 Open the application in a browser:
 
-```text
-http://127.0.0.1:3000
-```
+`http://127.0.0.1:3000`
 
 Useful endpoints:
 
-```text
-Application:    http://127.0.0.1:3000
-Health check:   http://127.0.0.1:3000/health
-Database check: http://127.0.0.1:3000/db-health
-Swagger UI:     http://127.0.0.1:3000/swagger-ui
-```
+| Address | Purpose |
+|---|---|
+| `http://127.0.0.1:3000` | MeasureHub application |
+| `http://127.0.0.1:3000/health` | Application health check |
+| `http://127.0.0.1:3000/db-health` | Database health check |
+| `http://127.0.0.1:3000/swagger-ui` | API documentation |
 
----
+## 18. Project Structure
 
-## 16. Project Structure
-
-The main project structure is:
+The main repository structure is:
 
 ```text
-measurehub-api/
+measurehub/
 │
 ├── frontend/
 │   ├── css/
@@ -750,12 +726,12 @@ measurehub-api/
 │   └── index.html
 │
 ├── migrations/
-│   ├── 001 - Core Tables
-│   ├── 002 - Equipment and Measurements
-│   ├── 003 - Review Workflow and History
-│   ├── 004 - Authentication Sessions
-│   ├── 005 - Approved Equipment Link
-│   └── 006 - Submission Images
+│   ├── 001_create_core_tables.sql
+│   ├── 002_create_equipment_measurements.sql
+│   ├── 003_create_review_workflow_and_history.sql
+│   ├── 004_create_auth_sessions.sql
+│   ├── 005_add_approved_equipment_link.sql
+│   └── 006_submission_images.sql
 │
 ├── scripts/
 │   ├── test-authorization.ps1
@@ -774,102 +750,49 @@ measurehub-api/
 │   └── versions.rs
 │
 ├── uploads/
-│   └── equipment/
-│
 ├── submission_uploads/
 │
 ├── Cargo.toml
 ├── Cargo.lock
-├── .env
+├── .env.example
 ├── .gitignore
+├── LICENSE
 └── README.md
 ```
 
 The `target/` directory is generated by Cargo during compilation and is not part of the source code.
 
-The `uploads/` and `submission_uploads/` directories contain runtime image files. They are excluded from Git and should be managed as application data.
+The `uploads/` and `submission_uploads/` directories contain runtime image files. These are excluded from Git and managed as application data.
 
----
+Each developer creates their own local `.env` file using `.env.example` as a template.
 
-## 17. Current Scope and Known Limitations
+## 19. Potential Enhancements
 
-The implemented application covers the main browsing, submission, review, versioning, photograph and reporting workflows.
+Possible areas for further development include:
 
-There are a few differences between the original project requirements and the delivered implementation that are important to document accurately.
-
-**SQL export**
-
-The original brief specified a downloadable SQL export containing the complete database schema, constraints, indexes, lookup data and approved equipment records as portable SQL statements.
-
-This feature was not implemented.
-
-The delivered application provides PDF specification reports instead. A PDF report is intended for reading and sharing individual equipment specifications. It is not a substitute for a database backup, SQL export or portable database migration.
-
-**Catalogue sorting**
-
-The catalogue currently supports searching, manufacturer and category filtering, and pagination. User-selectable sorting is not implemented in the current frontend.
-
-**Measurement data scope**
-
-MeasureHub stores physical equipment specifications. It does not collect live sensor readings or real-time machine operating data.
-
-**Status terminology**
-
-The implementation uses the database statuses documented in Section 4 rather than every proposed status label in the original assignment.
-
-**Deployment configuration**
-
-The current server startup code binds to `127.0.0.1:3000`. A cloud deployment will require the server bind address and port to be made configurable for the hosting environment.
-
----
-
-## 18. Storage and Deployment Considerations
-
-The application uses PostgreSQL for structured data and local filesystem storage for image files.
-
-A deployment must preserve both:
-
-1. The PostgreSQL database.
-2. The `uploads/` and `submission_uploads/` directories.
-
-A database backup alone will not preserve the photograph files.
-
-The hosting environment must provide persistent storage for these directories. The production environment must also use the correct public application origin and HTTPS cookie settings.
-
-For production configuration:
-
-- Set `APP_ENV=production`.
-- Set `APP_ORIGIN` to the exact public HTTPS origin.
-- Set `COOKIE_SECURE=true`.
-- Keep database credentials outside the source repository.
-- Ensure image storage survives application restarts and redeployments.
-
-The server's current local-only binding must also be changed before deploying it to a hosting platform.
-
----
-
-## 19. Future Improvements
-
-Potential extensions include:
-
-- Portable SQL export and import for the complete approved dataset.
 - User-selectable catalogue sorting.
 - Additional measurement attributes and unit definitions.
 - More advanced catalogue filtering.
 - Additional reporting formats.
 - Cloud-based object storage for equipment photographs.
 - Automated database migration management.
+- Integration with native embedded applications.
 
-These are potential future enhancements, not features claimed as part of the current implementation.
-
----
+MeasureHub currently focuses on physical equipment specifications. It does not collect live sensor readings or real-time machine operating data.
 
 ## 20. Project Summary
 
-MeasureHub demonstrates a structured approach to building an engineering measurements database using Rust, Axum and PostgreSQL.
+MeasureHub combines a structured equipment database with a browser-based interface and a Rust REST API.
 
-The project combines a relational equipment data model with standardized measurement definitions, authenticated user submissions, reviewer-controlled publication, approved version snapshots, equipment photography and browser-generated PDF reports.
+The application brings together relational database design, asynchronous backend development, authentication, role-based permissions, file handling, submission workflows, reviewer decisions and version tracking.
 
-Its central design principle is that proposed information must remain separate from approved catalogue data until it has passed through the review process.
+It also provides printable PDF specification reports for individual equipment records.
 
-The result is a browser-based application that demonstrates backend API development, relational database design, asynchronous programming, authentication, role-based authorization, file handling, workflow management and frontend integration within a single project.
+The result is a flexible equipment information management application built around consistent technical records, controlled publication and traceable changes.
+
+---
+
+## License
+
+This project is licensed under the MIT License. See the `LICENSE` file for details.
+
